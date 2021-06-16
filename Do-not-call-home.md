@@ -12,4 +12,4 @@ One of these must have been used for NTP, so manually adding NTP to the boot pro
  
 ```bash
 homekit_ntp au.pool.ntp.org
-``
+```
