@@ -8,7 +8,7 @@ Other Homekit cameras I have come across wont allow RTSP when Homekit mode is en
  
 Loading the binary into Ghidra and looking for references to this I can see where the function is called, and it appears to be when homekit is enabled, it wont start rtsp!
  
-![alt text](start_rtsp.png "Logo Title Text 1")
+![](https://raw.githubusercontent.com/ads1230/g2h-camera-mods/main/start_rtsp.png)
  
 Patching this binary is trivial. As I don't want to use any of the Xiaomi/Aqara cloud functions, I will simply replace one of the other calls `miio_task` with `rtsp_task`.
  
@@ -62,8 +62,8 @@ A tool called monitor ensures every process in `/etc/normal.xml` is running. Rem
 # Accessing serial console
 Conveniently the USB port exposes a 3.3v TTL serial console on the D- and D+ pins. You don't even need to open the case! I spliced an old USB cable to provide the 5V input and also interface to a 3.3v FTDI adapter.
  
-![alt text](usb_splice.png "Logo Title Text 1")
- 
+![](https://raw.githubusercontent.com/ads1230/g2h-camera-mods/main/usb_splice.png) 
+
 Here you will see boot logs, output logs from the camera processes.
  
 As expected, you also get a password protected login prompt.
@@ -75,11 +75,11 @@ I tried guessing the password (which locks after 3 incorrect attempts), uBoot wa
  
 Using a SOIC clip I was unable to reliably dump the firmware with the chip in place, even with a high current power supply. Finding and holding the reset pin on the Mstar SOC might have helped but removing the chip was an easier way.
 Once removed the firmware was dumped using flashrom and a Pi Zero and extracted with binwalk.
- 
-![alt text](spi_pads.png "Logo Title Text 1")
- 
-![alt text](soic_clip.png "Logo Title Text 1")
- 
+
+![](https://raw.githubusercontent.com/ads1230/g2h-camera-mods/main/spi_pads.png)
+
+![](https://raw.githubusercontent.com/ads1230/g2h-camera-mods/main/soic_clip.png)
+
 # Getting root
 My first thoughts were to modify the firmware directly, something like patching the root entry in the shadow file and boot from a modified firmware. However I didn't have a spare 32 Mbyte SPI flash to mess with and didn't want to overwrite the original as I wasn't sure the flashrom read/write was 100% accurate. This is because I saw some inconsistencies in the data dumps (this ended up being caused by a floating reset pin).
  
